@@ -1,20 +1,10 @@
 <template>
-  <section
-    id="contact"
-    class="relative overflow-hidden"
-  >
-    <!-- soft gradient bg -->
-    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-indigo-50 via-white to-purple-50"></div>
-    <!-- decorative blobs -->
-    <div class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-indigo-200/30 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-purple-200/30 blur-3xl"></div>
+  <section id="contact" class="relative overflow-visible bg-transparent">
+    <!-- removed solid gradient + blobs to keep background visible -->
 
     <div class="container mx-auto px-6 py-20">
       <!-- header -->
-      <div
-        class="mx-auto max-w-2xl text-center will-change-transform"
-        v-intersect
-      >
+      <div class="mx-auto max-w-2xl text-center will-change-transform" v-intersect>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
           <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
             Contact Me
@@ -25,17 +15,15 @@
         </p>
       </div>
 
-      <!-- card -->
-      <div
-        class="mx-auto mt-10 grid max-w-5xl gap-8 lg:grid-cols-5"
-      >
+      <!-- card grid -->
+      <div class="mx-auto mt-10 grid max-w-5xl gap-8 lg:grid-cols-5">
         <!-- form -->
         <div
-          class="lg:col-span-3 rounded-2xl border border-white/60 bg-white/90 backdrop-blur-xl shadow-xl p-6 sm:p-8 will-change-transform"
+          class="lg:col-span-3 rounded-2xl border border-white/10 bg-transparent shadow-none p-6 sm:p-8 will-change-transform"
           v-intersect
         >
           <form @submit.prevent="onSubmit" novalidate class="space-y-6">
-            <!-- Name + Email in two cols on lg -->
+            <!-- Name + Email -->
             <div class="grid gap-6 sm:grid-cols-2">
               <!-- Name -->
               <div>
@@ -51,11 +39,7 @@
                     :aria-invalid="!!errors.name"
                     :aria-describedby="errors.name ? 'name-error' : undefined"
                   />
-                  <span
-                    v-if="errors.name"
-                    id="name-error"
-                    class="mt-1 block text-xs text-red-600"
-                  >
+                  <span v-if="errors.name" id="name-error" class="mt-1 block text-xs text-red-600">
                     {{ errors.name }}
                   </span>
                 </div>
@@ -75,11 +59,7 @@
                     :aria-invalid="!!errors.email"
                     :aria-describedby="errors.email ? 'email-error' : undefined"
                   />
-                  <span
-                    v-if="errors.email"
-                    id="email-error"
-                    class="mt-1 block text-xs text-red-600"
-                  >
+                  <span v-if="errors.email" id="email-error" class="mt-1 block text-xs text-red-600">
                     {{ errors.email }}
                   </span>
                 </div>
@@ -100,11 +80,7 @@
                   :aria-invalid="!!errors.message"
                   :aria-describedby="errors.message ? 'message-error' : undefined"
                 ></textarea>
-                <span
-                  v-if="errors.message"
-                  id="message-error"
-                  class="mt-1 block text-xs text-red-600"
-                >
+                <span v-if="errors.message" id="message-error" class="mt-1 block text-xs text-red-600">
                   {{ errors.message }}
                 </span>
               </div>
@@ -117,19 +93,13 @@
                 class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30 disabled:cursor-not-allowed disabled:opacity-70"
                 :disabled="loading"
               >
-                <svg
-                  v-if="loading"
-                  class="h-5 w-5 animate-spin"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
+                <svg v-if="loading" class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/>
                 </svg>
                 <span>{{ loading ? 'Sending...' : 'Send Message' }}</span>
               </button>
 
-              <!-- alt: open mail -->
               <a
                 :href="`mailto:${SOCIAL.email}?subject=Hello%20Mushtaq&body=Hi%20Mushtaq,%0D%0A%0D%0A`"
                 class="text-sm font-medium text-indigo-600 hover:text-indigo-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30 rounded-lg px-2 py-1"
@@ -142,7 +112,7 @@
 
         <!-- social panel -->
         <div
-          class="lg:col-span-2 rounded-2xl border border-white/60 bg-white/90 backdrop-blur-xl shadow-xl p-6 sm:p-8 will-change-transform"
+          class="lg:col-span-2 rounded-2xl border border-white/10 bg-transparent shadow-none p-6 sm:p-8 will-change-transform"
           v-intersect
         >
           <h3 class="text-lg font-semibold text-gray-800">Connect</h3>
@@ -156,7 +126,7 @@
               :href="SOCIAL.github"
               target="_blank"
               rel="noopener"
-              class="group flex flex-col items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30"
+              class="group flex flex-col items-center justify-center rounded-xl border border-gray-200 bg-white/60 px-4 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30"
               aria-label="GitHub"
               :title="SOCIAL.github"
             >
@@ -169,7 +139,7 @@
               :href="SOCIAL.linkedin"
               target="_blank"
               rel="noopener"
-              class="group flex flex-col items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30"
+              class="group flex flex-col items-center justify-center rounded-xl border border-gray-200 bg-white/60 px-4 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30"
               aria-label="LinkedIn"
               :title="SOCIAL.linkedin"
             >
@@ -180,7 +150,7 @@
             <!-- Email -->
             <a
               :href="`mailto:${SOCIAL.email}`"
-              class="group flex flex-col items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30"
+              class="group flex flex-col items-center justify-center rounded-xl border border-gray-200 bg-white/60 px-4 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30"
               aria-label="Email"
               :title="SOCIAL.email"
             >
@@ -192,7 +162,7 @@
           <div class="mt-6">
             <a
               :href="`mailto:${SOCIAL.email}`"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-800 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white/60 px-5 py-3 text-sm font-semibold text-gray-800 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30"
             >
               Contact Me
             </a>
@@ -228,19 +198,13 @@
 <script setup>
 import { reactive, ref } from 'vue'
 
-/** Replace with your real links */
 const SOCIAL = {
   github: 'https://github.com/mushtaqq16',
   linkedin: 'https://www.linkedin.com/in/mushtaq-ahmad-7511421b8',
   email: 'mushhtaq16@gmail.com',
 }
 
-/** form state */
-const form = reactive({
-  name: '',
-  email: '',
-  message: '',
-})
+const form = reactive({ name: '', email: '', message: '' })
 const touched = reactive({ name: false, email: false, message: false })
 const errors = reactive({ name: '', email: '', message: '' })
 const loading = ref(false)
@@ -251,39 +215,27 @@ function touch(field) {
   validateField(field)
 }
 function validateField(field) {
-  if (field === 'name') {
-    errors.name = !form.name ? 'Please enter your name.' : ''
-  }
+  if (field === 'name') errors.name = !form.name ? 'Please enter your name.' : ''
   if (field === 'email') {
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
     errors.email = !form.email ? 'Please enter your email.' : (!ok ? 'Please enter a valid email.' : '')
   }
-  if (field === 'message') {
-    errors.message = !form.message ? 'Please enter a message.' : ''
-  }
+  if (field === 'message') errors.message = !form.message ? 'Please enter a message.' : ''
 }
 function validateAll() {
   ;['name','email','message'].forEach((f) => { touched[f] = true; validateField(f) })
   return !errors.name && !errors.email && !errors.message
 }
-
 async function onSubmit() {
   if (!validateAll()) return
   try {
     loading.value = true
-    // Simulate async submit (replace with your API / email service)
     await new Promise(r => setTimeout(r, 900))
-
-    // mailto fallback (optional): opens user's email client prefilled
     const subject = encodeURIComponent('New message from portfolio')
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    )
+    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)
     window.open(`mailto:${SOCIAL.email}?subject=${subject}&body=${body}`, '_blank')
-
     toast.message = 'Thanks! Your message is ready in your email client.'
     toast.show = true
-    // reset form
     form.name = ''; form.email = ''; form.message = ''
     setTimeout(() => (toast.show = false), 3000)
   } catch (e) {
@@ -295,10 +247,7 @@ async function onSubmit() {
   }
 }
 
-/**
- * Simple intersection directive for entrance animations
- * Adds translate+fade in when element scrolls into view
- */
+/* simple intersection directive */
 const vIntersect = {
   mounted(el) {
     el.style.opacity = '0'
@@ -314,16 +263,13 @@ const vIntersect = {
     obs.observe(el)
   },
 }
-defineExpose()
 </script>
 
 <script>
-/** Inline icons so you don't need extra packages */
 export default {
   directives: {
     intersect: {
-      mounted(el, binding, vnode) {
-        // reuse same logic as in <script setup> vIntersect
+      mounted(el) {
         el.style.opacity = '0'
         el.style.transform = 'translateY(12px)'
         const obs = new IntersectionObserver(([entry]) => {
@@ -356,7 +302,6 @@ export default {
 </script>
 
 <style scoped>
-/* optional: reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
   [v-intersect] {
     transition: none !important;

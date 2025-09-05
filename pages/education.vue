@@ -66,7 +66,14 @@
                       <span class="hidden sm:inline text-gray-400">•</span>
                       <p class="text-gray-600">Graduated 2024</p>
                     </div>
-                    <p class="text-gray-700 text-lg leading-relaxed">
+                    <p class="text-gray-700 text-lg leading-relaxed"
+                           v-gsap.whenVisible.animateText="{
+                           split: 'chars',
+                           opacity: 0,
+                           duration: 0.001,
+                           stagger: { each: 0.06 }, // slower, chunkier typing
+                           ease: 'none'
+                          }">
                       Specialized in modern software engineering practices with comprehensive training in 
                       full-stack development, mobile applications, and user experience design. 
                       Built multiple real-world projects using cutting-edge technologies.

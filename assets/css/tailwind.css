@@ -1,3 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+#experience {
+  background: transparent !important;
+  background-image: none !important;
+}
+#contact {
+  background: transparent !important;
+  background-image: none !important;
+}
